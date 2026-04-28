@@ -1,0 +1,75 @@
+<div class="pagina" 
+[ngClass]="temaEscuro ? 'tema-escuro' : ''"
+[style.backgroundImage]="'url(' + imagemFundo + ')'">
+
+  <div class="container">
+
+    <div class="topo">
+      <h1>App de Clima</h1>
+
+      <button class="btn-tema" (click)="alternarTema()">
+        {{ temaEscuro ? '🌞 Claro' : '🌙 Escuro'}}
+      </button>
+    </div>
+
+    <div class="search-box">
+      <input 
+      type="text"
+      placeholder="Digite a Cidade"
+      [(ngModel)]="cidade"
+      (keyup.enter)="buscarClima()"
+      >
+
+      <button (click)="buscarClima()">Buscar</button>
+
+      <button (click)="pegarLocalizacao()">📍 GPS</button>
+    </div>
+
+    <p class="erro" *ngIf="erro">{{ erro }}</p>
+
+    <p class="carregndo" *ngIf="carregando">Carregando clima...</p>
+
+    <div class="crd animar" *ngIf="clima">
+      <h2>{{ clima.name }}, {{ clima.sys.country }}</h2>
+
+      <img 
+      [src]="'https://openweathermap.org/img/wn/' + clima.weather[0].icon + '@2x.png'" 
+      alt="ícone de clima"
+      >
+
+      <h3>{{ clima.main.temp | number: '1.0-0'}}°C</h3>
+      <p class="descricao">{{ clima.weather[0].description }}</p>
+
+      <div class="info">
+        <p><img src="https://img.icons8.com/ios-filled/20/ffffff/thermometer.png"> 
+          Sensação: {{ clima.main.feels_like}}°C</p>
+        <p><img src="https://img.icons8.com/ios-filled/20/ffffff/humidity.png">  
+          Umidade: {{ clima.main.humidity }}%</p>
+        <p><img src="https://img.icons8.com/ios-filled/20/ffffff/wind.png"> 
+        Vento: {{ clima.wind.speed }}</p>
+      </div>
+    </div>
+    
+    <div class="previsao" *ngIf="previsao.length > 0">
+      <h2>Previsão de 5 dias</h2>
+
+      <div class="previsao-grid">
+        <div class="previsao-card animar" *ngFor="let dia of previsao">
+          <p>{{ dia.dt_txt | date: 'dd/MM' }}</p>
+
+          <img 
+          [src]="'https://openweathermap.org/img/wn/' + dia.weather[0].icon + '@2x.png'" 
+          alt="ícone previsão"
+          >
+
+          <strong>{{ dia.main.temp | number: '1.0-0' }}°C</strong>
+
+          <span>{{ dia.weather[0].description }}</span>
+        </div>
+          
+      </div>
+    </div>
+
+  </div>
+
+</div>

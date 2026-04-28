@@ -1,0 +1,183 @@
+.pagina {
+  min-height: 100vh;
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  transition: background-image 0.8s ease;
+}
+
+.pagina::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+}
+
+.container {
+  min-height: 100vh;
+  padding: 30px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  position: relative;
+  z-index: 1;
+}
+
+.topo {
+  width: 100%;
+  max-width: 900px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+h1 {
+  font-size: 42px;
+}
+
+.search-box {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  justify-content: center;
+  margin: 25px 0;
+}
+
+input {
+  width: 260px;
+  padding: 14px;
+  border-radius: 12px;
+  border: none;
+  outline: none;
+  font-size: 16px;
+}
+
+button {
+  padding: 14px 20px;
+  border: none;
+  border-radius: 12px;
+  background: #00c6ff;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: scale(1.05);
+  background: #0072ff;
+}
+
+.btn-tema {
+  background: rgba(255,255,255,0.2);
+}
+
+.card {
+  width: 330px;
+  padding: 25px;
+  border-radius: 25px;
+  text-align: center;
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(14px);
+  box-shadow: 0 12px 35px rgba(0,0,0,0.35);
+}
+
+.card h3 {
+  font-size: 55px;
+  margin: 10px 0;
+}
+
+.descricao {
+  text-transform: capitalize;
+  font-size: 20px;
+}
+
+.info {
+  text-align: left;
+  margin-top: 20px;
+}
+
+.previsao {
+  margin-top: 35px;
+  text-align: center;
+}
+
+.previsao-grid {
+  display: flex;
+  gap: 15px;
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+.previsao-card {
+  width: 140px;
+  padding: 18px;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.18);
+  backdrop-filter: blur(12px);
+  box-shadow: 0 8px 20px rgba(0,0,0,0.25);
+
+
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  cursor: pointer;
+
+  &:hover{
+    transform: scale(1.08);
+    box-shadow: 0 12px 30px rgba(0,0,0,0.35);
+  }
+}
+
+.previsao-card span {
+  display: block;
+  font-size: 14px;
+  text-transform: capitalize;
+}
+
+.erro {
+  color: #ffcccc;
+  font-weight: bold;
+}
+
+.carregando {
+  font-weight: bold;
+}
+
+.animar {
+  animation: subir 0.7s ease;
+}
+
+@keyframes subir {
+  from {
+    opacity: 0;
+    transform: translateY(25px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.fundo-padrao {
+  background: linear-gradient(135deg, #0052eb, #00c6ff);
+}
+
+.fundo-sol {
+  background: linear-gradient(135deg, #ffb347, #ffcc33);
+}
+
+.fundo-chuva {
+  background: linear-gradient(135deg, #283e51, #485563);
+}
+
+.fundo-nublado {
+  background: linear-gradient(135deg, #757f9a, #d7dde8);
+}
+
+.fundo-noite {
+  background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+}
+
+.tema-escuro {
+  color: #f1f1f1;
+}
